@@ -5,7 +5,6 @@ import java.nio.file.Path;
 import java.sql.*;
 import java.util.*;
 
-/** Owns the SQLite schema and the parameterized queries used by the dashboard. */
 public class ShotDatabase {
     private final String url;
 
@@ -194,7 +193,6 @@ CREATE TABLE IF NOT EXISTS shots(
         return new Profile(result, statistics(result));
     }
 
-    /** Totals for a comparable shot bucket. Zero player ID means the whole league. */
     public Totals bucket(
             int season, int playerId, boolean goalie, String type, int distanceBin, int angleBin)
             throws SQLException {
