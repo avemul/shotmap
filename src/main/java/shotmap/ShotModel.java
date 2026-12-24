@@ -1,9 +1,5 @@
 package shotmap;
 
-/**
- * A transparent exploratory scoring estimate, not a trained or calibrated model. Shrink each
- * player's goals-minus-expected residual toward zero using 40 prior attempts.
- */
 public class ShotModel {
     private static final double PRIOR_ATTEMPTS = 40.0;
     private final ShotDatabase database;
