@@ -1,6 +1,5 @@
 package shotmap;
 
-/** One unblocked MoneyPuck shot attempt against an identified goalie. */
 public record Shot(
         int season,
         int id,
