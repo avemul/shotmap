@@ -4,7 +4,6 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.concurrent.*;
 
-/** One background worker, never overlaps two downloads or imports. */
 public class RefreshService {
     private final ShotDatabase db;
     private final DataImporter importer;
