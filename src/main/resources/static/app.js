@@ -1,5 +1,4 @@
 (() => {
-// The Java API supplies shot coordinates and statistics. Canvas only draws them.
 const $ = id => document.getElementById(id);
 const season = $("season"), goalie = $("goalie"), shooter = $("shooter"), shotType = $("shotType");
 let view = "scouting", seasons = [], catalog = null, activeSeason = "", requestNumber = 0;
@@ -154,8 +153,6 @@ async function loadView() {
   }catch(e){if(serial===requestNumber)$("notice").textContent=e.message;}
 }
 
-// A shot in the MoneyPuck attacking coordinate system is (x down ice, y across).
-// We display the offensive zone: x=25..100 ft and y=-42.5..42.5 ft.
 const rinkWidth=850, rinkHeight=750, p=18, scale=Math.min((rinkWidth-2*p)/85,(rinkHeight-2*p)/75);
 const rinkLeft=(rinkWidth-85*scale)/2, rinkTop=(rinkHeight-75*scale)/2;
 function point(x,y){return [rinkLeft+(y+42.5)*scale,rinkTop+(100-x)*scale];}
@@ -185,7 +182,6 @@ function drawBase(canvas) {
 function drawEmpty(canvas){drawBase(canvas);}
 function drawShots(canvas,shots,selected) {
   const ctx=drawBase(canvas);
-  // Draw goals last so they remain visible above dense non-goal attempts.
   for(const goal of [0,1]){
     for(const s of shots){
       if(s.goal!==goal)continue;
