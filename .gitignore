@@ -1,0 +1,11 @@
+target/
+shotmap.jar
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.zip
+*.class
+.DS_Store
+.idea/
+.vscode/

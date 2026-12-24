@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ShotMap — Hockey Shot Analysis</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js?v=2"></script>
+</head>
+<body>
+  <header>
+    <h1>ShotMap</h1>
+    <nav aria-label="Views">
+      <button class="tab active" id="scoutingTab" aria-selected="true">Scouting</button>
+      <button class="tab" id="matchupsTab" aria-selected="false">Matchups</button>
+    </nav>
+    <span id="dataState" role="status">Connecting…</span>
+  </header>
+
+  <div id="notice" role="status">Checking the shot database…</div>
+  <main>
+    <aside class="filters">
+      <label for="goalie">Goalie</label>
+      <select id="goalie" disabled><option>Loading…</option></select>
+      <label for="season">Season</label>
+      <select id="season" disabled><option>Loading…</option></select>
+      <label for="shotType">Shot type</label>
+      <select id="shotType" disabled><option value="ALL">All types</option></select>
+      <div id="shooterFilter" hidden>
+        <label for="shooter">Shooter</label>
+        <select id="shooter" disabled><option>Loading…</option></select>
+      </div>
+      <p class="muted filterNote">Regular season and playoffs. Unblocked attempts against an identified goalie; empty nets excluded.</p>
+    </aside>
+
+    <section id="scouting" class="content">
+      <div class="rinkArea">
+        <h2 id="goalieHeading">Shot locations</h2>
+        <canvas id="goalieRink" class="rink" width="850" height="750" aria-label="Shot locations on offensive-zone hockey rink"></canvas>
+        <div class="legend"><span><i class="dot blue"></i> No goal</span><span><i class="dot orange"></i> Goal</span></div>
+        <p class="muted" id="plotCount">Select a goalie and season.</p>
+      </div>
+      <aside class="summary">
+        <h2>Scouting summary</h2>
+        <dl class="stats">
+          <div><dt>Attempts against</dt><dd id="attempts">—</dd></div>
+          <div><dt>Shots on goal</dt><dd id="onGoal">—</dd></div>
+          <div><dt>Expected goals</dt><dd id="xg">—</dd></div>
+          <div><dt>Goals allowed</dt><dd id="goals">—</dd></div>
+          <div><dt>Goals saved above expected</dt><dd id="gsax">—</dd></div>
+        </dl>
+        <p class="muted">GSAx = MoneyPuck expected goals minus actual goals for the selected attempts.</p>
+        <div class="shotDetails" id="shotDetail">
+          <h2>Shot details</h2>
+          <p class="muted">Click a shot on the rink.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="matchups" class="content matchup" hidden>
+      <div class="comparison">
+        <div>
+          <h2 id="shooterHeading">Shooter</h2>
+          <canvas id="shooterRink" class="rink" width="850" height="750" aria-label="Shooter's offensive-zone shot locations"></canvas>
+          <p class="muted" id="shooterCount"></p>
+          <dl class="stats compact" id="shooterSummary"></dl>
+        </div>
+        <div>
+          <h2 id="matchupGoalieHeading">Goalie</h2>
+          <canvas id="matchupGoalieRink" class="rink" width="850" height="750" aria-label="Goalie's offensive-zone shots faced"></canvas>
+          <p class="muted" id="matchupGoalieCount"></p>
+          <dl class="stats compact" id="matchupGoalieSummary"></dl>
+        </div>
+      </div>
+      <div class="legend"><span><i class="dot blue"></i> No goal</span><span><i class="dot orange"></i> Goal</span></div>
+      <div class="matchupBottom">
+        <div class="headToHead">
+          <h2>Direct matchup history</h2>
+          <dl class="stats compact" id="headToHead"></dl>
+          <div id="matchupDetail" class="shotDetails"><p class="muted">Click a shot to inspect its details.</p></div>
+        </div>
+        <div class="simulator">
+          <h2>Shot scenario</h2>
+          <form id="simulate">
+            <label for="distance">Distance (ft)</label>
+            <input id="distance" type="number" min="0" max="130" step="1" value="20" required>
+            <label for="angle">Angle (°)</label>
+            <input id="angle" type="number" min="0" max="90" step="1" value="25" required>
+            <button id="calculate" type="submit" disabled>Estimate</button>
+          </form>
+          <dl class="stats compact" id="estimate"></dl>
+          <p class="muted" id="estimateNote">The estimate compares similar historical shots in the selected season and shot type. It is not a validated prediction.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="https://moneypuck.com/data.htm" target="_blank" rel="noopener noreferrer">Source: MoneyPuck.com</a>
+    <span id="dataImported">No data imported</span>
+    <span>Noncommercial project</span>
+  </footer>
+</body>
+</html>
