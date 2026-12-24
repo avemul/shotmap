@@ -12,7 +12,6 @@ import java.util.*;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
-/** Imports only the published MoneyPuck shot archives, or a user-provided CSV/ZIP. */
 public class DataImporter {
     public static final int CURRENT = 2026;
     public static final int PREVIOUS = 2025;
@@ -66,7 +65,6 @@ public class DataImporter {
         }
     }
 
-    /** Reads a CSV directly, or the first CSV member of the archive. No extraction to disk. */
     private static InputStream openCsv(Path path) throws IOException {
         InputStream raw = new BufferedInputStream(Files.newInputStream(path));
         raw.mark(4);
