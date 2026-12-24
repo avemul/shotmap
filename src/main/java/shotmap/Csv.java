@@ -3,7 +3,6 @@ package shotmap;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Parses a row of a CSV file, respecting quoted fields and escaped quotes. */
 public final class Csv {
     private Csv() {}
 
